@@ -3,63 +3,213 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For </title>
+    <title>For May Moe Oo ❤️</title>
     <style>
-        body { margin: 0; overflow: hidden; background: black; }
-        canvas { display: block; }
-        
-        #overlay {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            color: white;
-            text-align: center;
-            font-family: 'Arial', sans-serif;
-            text-shadow: 0 0 20px #ff0000;
+        :root {
+            --soft-pink: #ffb6c1;
+            --hot-pink: #ff69b4;
+            --white: #ffffff;
+            --deep-rose: #e91e63;
         }
-        h1 { font-size: 4rem; margin: 0; color: #ff4d4d; }
+
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; background: #fff0f5; 
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; }
+
+        #page1 {
+            position: relative; z-index: 10; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        #love-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--soft-pink);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            max-width: 350px;
+        }
+
+        h1 { font-size: 2rem; color: var(--hot-pink); margin: 0; }
+
+        .btn-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-top: 50px;
+        }
+
+        .birthday-btn {
+            background: var(--hot-pink);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 5;
+        }
+
+        .birthday-btn:hover { transform: scale(1.05); background: var(--deep-rose); }
+
+        .click-me-container {
+            position: absolute;
+            top: -45px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5px;
+            box-sizing: border-box;
+        }
+
+        .click-me-text {
+            color: var(--hot-pink);
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        .arrow { font-size: 1.4rem; animation: bounceDown 0.8s infinite alternate; }
+
+        @keyframes bounceDown { from { transform: translateY(0); } to { transform: translateY(8px); } }
+        @keyframes glow { from { opacity: 0.6; } to { opacity: 1; text-shadow: 0 0 10px var(--soft-pink); } }
+
+        /* Surprise Page */
+        #page2 {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #ffc0cb, #ff69b4);
+            z-index: 20;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .falling-photo {
+            position: fixed; z-index: 2; width: 130px; height: 160px;
+            object-fit: cover; border: 5px solid white; border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            pointer-events: none;
+        }
+
+        .back-btn {
+            margin-top: 30px; background: rgba(255,255,255,0.2);
+            border: 1px solid white; color: white; padding: 10px 25px;
+            border-radius: 20px; cursor: pointer;
+        }
     </style>
 </head>
 <body>
 
-    <div id="overlay">
-        <h1>I LOVE YOU</h1>
-        <p>You mean the world to me ❤️</p>
-    </div>
-
     <canvas id="matrix"></canvas>
 
+    <div id="page1">
+        <div id="love-card">
+            <h1>May Moe Oo</h1>
+            <p style="color: #888; margin-top: 8px;">You are my favorite person ❤️</p>
+            <div class="btn-wrapper">
+                <div class="click-me-container">
+                    <span class="arrow">👇</span>
+                    <span class="click-me-text">CLICK ME</span>
+                    <span class="arrow">👇</span>
+                </div>
+                <button class="birthday-btn" onclick="goToSecretPage()">🎂 16.03.2006</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page2">
+        <h2 style="font-size: 3rem;">I Love You <br> Very Much ❤️</h2>
+        <button class="back-btn" onclick="goBack()">Back</button>
+    </div>
+
     <script>
+        function goToSecretPage() {
+            document.getElementById('page1').style.display = 'none';
+            const p2 = document.getElementById('page2');
+            p2.style.display = 'flex';
+        }
+
+        function goBack() { location.reload(); }
+
+        // Matrix Background
         const canvas = document.getElementById('matrix');
         const ctx = canvas.getContext('2d');
-
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
 
-        const words = "I LOVE YOU FOREVER ";
-        const fontSize = 16;
+        const words = "MAYMOEOO16032006❤️";
+        const fontSize = 18;
         const columns = canvas.width / fontSize;
         const drops = Array(Math.floor(columns)).fill(1);
 
-        function draw() {
-            // Slight fade effect to create trails
-            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(255, 240, 245, 0.1)"; 
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = "#ff0000"; // Red text color like your image
-            ctx.font = fontSize + "px arial";
-
+            ctx.font = fontSize + "px 'Courier New'";
             for (let i = 0; i < drops.length; i++) {
                 const text = words.charAt(Math.floor(Math.random() * words.length));
+                ctx.fillStyle = Math.random() > 0.9 ? "#ff1493" : "#ffb6c1"; 
                 ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
                 drops[i]++;
             }
         }
-        setInterval(draw, 33);
+
+        // Updated for 6 Photos
+        const photoSources = [
+            'photo/img1.jpg', 'photo/img2.jpg', 'photo/img3.jpg', 
+            'photo/img4.jpg', 'photo/img5.jpg', 'photo/img6.jpg'
+        ];
+        const fallingPhotos = [];
+
+        function createPhoto() {
+            const img = document.createElement('img');
+            img.src = photoSources[Math.floor(Math.random() * photoSources.length)];
+            img.className = 'falling-photo';
+            let xPos = Math.random() * (window.innerWidth - 130);
+            document.body.appendChild(img);
+            return { element: img, x: xPos, y: -200, speed: 1.5 + Math.random() * 2, rot: Math.random() * 30 - 15 };
+        }
+
+        function updatePhotos() {
+            // Increased spawn rate slightly for more variety
+            if (Math.random() < 0.012 && fallingPhotos.length < 10) {
+                fallingPhotos.push(createPhoto());
+            }
+            fallingPhotos.forEach((p, i) => {
+                p.y += p.speed;
+                p.element.style.left = p.x + 'px';
+                p.element.style.top = p.y + 'px';
+                p.element.style.transform = `rotate(${p.rot}deg)`;
+                if (p.y > window.innerHeight) {
+                    p.element.remove();
+                    fallingPhotos.splice(i, 1);
+                }
+            });
+        }
+
+        function animate() {
+            drawMatrix();
+            updatePhotos();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
     </script>
 </body>
 </html>
